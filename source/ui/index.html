@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#222a25">
+<title>Rookline Chess</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="identity"><span class="mark" aria-hidden="true">♜</span><h1>Rookline<span>Chess engine</span></h1></div>
+    <button id="flip" class="plain" title="Flip board">⇅ &nbsp; Flip board</button>
+  </header>
+  <div class="layout">
+    <section class="board-area" aria-label="Chess game">
+      <div class="player top"><span class="disc" id="top-disc"></span><strong id="top-player"></strong></div>
+      <div id="board" role="group" aria-label="Chessboard"></div>
+      <div class="player bottom"><span class="disc" id="bottom-disc"></span><strong id="bottom-player"></strong></div>
+    </section>
+    <aside aria-label="Game controls">
+      <section class="card game">
+        <div class="section-heading"><h2>Game</h2><span class="live" id="mode">VS ENGINE</span></div>
+        <div id="status" role="status">Loading board…</div>
+        <div class="fields">
+          <label>Play as<select id="side"><option value="w">White</option><option value="b">Black</option><option value="local">Both sides</option></select></label>
+          <label>Engine time<select id="speed"><option value="180">Quick · 0.2 s</option><option value="1000" selected>Standard · 1 s</option><option value="4000">Deep · 4 s</option><option value="6000">Max · 6 s</option></select></label>
+        </div>
+        <div class="actions"><button id="new" class="primary">New game</button><button id="undo" class="plain">Undo</button></div>
+      </section>
+      <section class="card record">
+        <div class="section-heading"><h2>Move history</h2><button id="copy" class="text-button">Copy UCI moves</button></div>
+        <ol id="moves" aria-label="Played moves"></ol>
+        <div id="empty" class="muted">Moves will appear here.</div>
+        <div id="search" class="search" hidden></div>
+      </section>
+      <details class="card position"><summary>Set up a position</summary>
+        <label for="fen">Position in FEN format</label><input id="fen" spellcheck="false" autocomplete="off" placeholder="Paste FEN">
+        <div class="actions"><button id="load" class="plain">Load position</button><button id="copyfen" class="text-button">Copy current FEN</button></div>
+      </details>
+    </aside>
+  </div>
+</main>
+<dialog id="promote"><form method="dialog"><h2>Choose promotion</h2><div id="choices"></div><button class="plain" value="">Cancel</button></form></dialog>
+</body>
+</html>
